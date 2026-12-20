@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const PET_VERSION = '1.1.0';
+const PET_VERSION = '1.2.0';
 const POLL_INTERVAL_MS = 3500;
 const SPRITES = JSON.parse(readFileSync(join(__dirname, 'sprites.json'), 'utf8'));
 
@@ -257,11 +257,21 @@ function buildInjectScript(version, sprites) {
         bottom: calc(100% - 2px);
         width: var(--jkmpet-w, clamp(78px, 11.5%, 108px));
         aspect-ratio: 240 / 234;
-        z-index: 15;
+        z-index: 10;
         pointer-events: none;
         user-select: none;
         -webkit-user-select: none;
         transform-origin: center bottom;
+        transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* Automatically duck smoothly behind the composer when an approval/permission dialog sits right above it */
+      .jkmpet-root.jkmpet-dodge {
+        opacity: 0 !important;
+        transform: translate3d(0, 26px, 0) scale(0.88) !important;
+        pointer-events: none !important;
+      }
+      .jkmpet-root.jkmpet-dodge .jkmpet-btn {
+        pointer-events: none !important;
       }
       .jkmpet-btn {
         position: relative;
@@ -277,11 +287,11 @@ function buildInjectScript(version, sprites) {
         outline: none;
         -webkit-tap-highlight-color: transparent;
         transform-origin: center bottom;
-        animation: jkmpet-idle 4.2s ease-in-out infinite;
-        transition: filter 0.2s ease;
+        animation: jkmpet-idle 4.8s ease-in-out infinite;
+        transition: filter 0.25s ease;
       }
       .jkmpet-btn:hover {
-        filter: drop-shadow(0 4px 12px rgba(167, 139, 250, 0.45));
+        filter: drop-shadow(0 4px 12px rgba(167, 139, 250, 0.48));
       }
       .jkmpet-btn:hover .jkmpet-img {
         transform: translateY(-2px) scale(1.035);
@@ -296,7 +306,7 @@ function buildInjectScript(version, sprites) {
         -webkit-user-drag: none;
         filter: drop-shadow(0 3px 8px rgba(18, 16, 29, 0.28));
         transform-origin: center bottom;
-        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .jkmpet-btn.jkmpet-poke {
         animation: jkmpet-squish 0.46s cubic-bezier(0.22, 1, 0.36, 1);
@@ -304,10 +314,55 @@ function buildInjectScript(version, sprites) {
       .jkmpet-btn.jkmpet-shake {
         animation: jkmpet-wiggle 0.45s ease-in-out;
       }
+
+      /* Calm, refined thinking state: gentle slow head-tilt breathing + soft star aura (zero jitter!) */
       .surface-composer-card:has([data-testid="input-cancel-button"]) .jkmpet-btn:not(.jkmpet-poke):not(.jkmpet-shake) {
-        animation: jkmpet-think 0.78s cubic-bezier(0.22, 0.85, 0.3, 1) infinite;
-        filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.65));
+        animation:
+          jkmpet-think-calm 2.9s ease-in-out infinite,
+          jkmpet-aura-glow 3.2s ease-in-out infinite;
       }
+
+      /* Floating 3-star thinking indicator pill above head while generating */
+      .jkmpet-thinking {
+        position: absolute;
+        bottom: calc(100% + 2px);
+        right: 8%;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--card, #1b172c) 88%, transparent);
+        border: 1px solid color-mix(in srgb, var(--primary, #a78bfa) 45%, var(--border, rgba(167,139,250,0.3)));
+        box-shadow: 0 4px 14px rgba(124, 58, 237, 0.22);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(6px) scale(0.9);
+        transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 16;
+      }
+      .surface-composer-card:has([data-testid="input-cancel-button"]) .jkmpet-root:not(.jkmpet-dodge):not(.jkmpet-bubble-open) .jkmpet-thinking {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .jkmpet-dot {
+        font-size: 10px;
+        line-height: 1;
+        color: var(--primary, #a78bfa);
+        display: inline-block;
+        animation: jkmpet-star-wave 1.5s ease-in-out infinite;
+      }
+      .jkmpet-dot:nth-child(2) {
+        color: #f5c878;
+        animation-delay: 0.22s;
+      }
+      .jkmpet-dot:nth-child(3) {
+        color: #7dd3fc;
+        animation-delay: 0.44s;
+      }
+
       .jkmpet-bubble {
         position: absolute;
         bottom: calc(100% + 6px);
@@ -351,14 +406,21 @@ function buildInjectScript(version, sprites) {
       }
       @keyframes jkmpet-idle {
         0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-        30% { transform: translate3d(0, -2px, 0) rotate(-1.4deg); }
-        65% { transform: translate3d(0, -1px, 0) rotate(1.4deg); }
+        35% { transform: translate3d(0, -1.5px, 0) rotate(-1deg); }
+        70% { transform: translate3d(0, -0.8px, 0) rotate(1deg); }
       }
-      @keyframes jkmpet-think {
-        0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); }
-        25% { transform: translate3d(0, -6px, 0) scale3d(0.96, 1.05, 1) rotate(-2.2deg); }
-        55% { transform: translate3d(0, 1px, 0) scale3d(1.05, 0.94, 1) rotate(0deg); }
-        80% { transform: translate3d(0, -4px, 0) scale3d(0.98, 1.03, 1) rotate(2.2deg); }
+      @keyframes jkmpet-think-calm {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+        30% { transform: translate3d(0, -2.5px, 0) rotate(-2deg) scale(1.015); }
+        65% { transform: translate3d(0, -1.8px, 0) rotate(2deg) scale(1.01); }
+      }
+      @keyframes jkmpet-aura-glow {
+        0%, 100% { filter: drop-shadow(0 2px 10px rgba(167, 139, 250, 0.42)); }
+        50% { filter: drop-shadow(0 0 16px rgba(125, 211, 252, 0.62)) drop-shadow(0 0 8px rgba(245, 200, 120, 0.35)); }
+      }
+      @keyframes jkmpet-star-wave {
+        0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.5; }
+        45% { transform: translateY(-3px) scale(1.18); opacity: 1; }
       }
       @keyframes jkmpet-squish {
         0% { transform: scale3d(1, 1, 1); }
@@ -380,16 +442,16 @@ function buildInjectScript(version, sprites) {
         100% { opacity: 0; transform: translate3d(calc(var(--dx, 0px) * 1.6), -38px, 0) scale(0.85); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .jkmpet-btn { animation: none !important; }
+        .jkmpet-btn, .jkmpet-dot { animation: none !important; }
       }
     \`;
     const oldStyle = document.getElementById(STYLE_ID);
     if (oldStyle) oldStyle.remove();
     document.head.appendChild(styleEl);
 
-    const mountedMap = new WeakMap();
     let clickTimes = [];
     let bubbleTimer = null;
+    const wasGenerating = new WeakMap();
 
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
@@ -418,9 +480,11 @@ function buildInjectScript(version, sprites) {
       if (!bubble) return;
       bubble.textContent = text;
       bubble.classList.add('jkmpet-show');
+      root.classList.add('jkmpet-bubble-open');
       if (bubbleTimer) clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(() => {
         document.querySelectorAll('.jkmpet-bubble').forEach(b => b.classList.remove('jkmpet-show'));
+        document.querySelectorAll('[' + ROOT_ATTR + '="' + ROOT_VAL + '"]').forEach(r => r.classList.remove('jkmpet-bubble-open'));
       }, 2700);
     }
 
@@ -440,11 +504,58 @@ function buildInjectScript(version, sprites) {
       }
     }
 
+    function hasBlockingOverlayAboveComposer(card, root) {
+      const cardRect = card.getBoundingClientRect();
+      if (!cardRect || cardRect.width < 120 || cardRect.height < 20) return false;
+
+      // 1. Direct selector check for known approval / permission / prompt cards
+      const explicitSelector = '[data-testid*="permission"], [data-testid*="approve"], [data-testid*="approval"], [data-testid*="confirm"], [data-testid*="review-card"], [role="alertdialog"]';
+      const explicitNodes = document.querySelectorAll(explicitSelector);
+      for (const node of explicitNodes) {
+        if (card.contains(node) || root.contains(node)) continue;
+        const r = node.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.bottom >= cardRect.top - 96 && r.top <= cardRect.top + 8 && r.right >= cardRect.right - 220) {
+          return true;
+        }
+      }
+
+      // 2. Geometry-based button collision check in the 68px band directly above the composer's right edge
+      // (catches any Submit / Allow / Approve button regardless of class/testid renames!)
+      const zoneLeft = cardRect.right - 175;
+      const zoneRight = cardRect.right + 8;
+      const zoneTop = cardRect.top - 68;
+      const zoneBottom = cardRect.top + 4;
+
+      const buttons = document.querySelectorAll('button, [role="button"]');
+      for (const b of buttons) {
+        if (card.contains(b) || root.contains(b)) continue;
+        const r = b.getBoundingClientRect();
+        if (r.width < 24 || r.height < 18) continue;
+        const overlapsX = r.right > zoneLeft && r.left < zoneRight;
+        const overlapsY = r.bottom > zoneTop && r.top < zoneBottom;
+        if (overlapsX && overlapsY) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     function buildPetDom() {
       const root = document.createElement('div');
       root.className = 'jkmpet-root';
       root.setAttribute(ROOT_ATTR, ROOT_VAL);
       root.style.setProperty('--jkmpet-w', SIZE_MODES[currentSizeIdx].css);
+
+      const thinking = document.createElement('div');
+      thinking.className = 'jkmpet-thinking';
+      thinking.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'jkmpet-dot';
+        dot.textContent = '✦';
+        thinking.appendChild(dot);
+      }
+      root.appendChild(thinking);
 
       const bubble = document.createElement('div');
       bubble.className = 'jkmpet-bubble';
@@ -479,7 +590,6 @@ function buildInjectScript(version, sprites) {
         if (clickDelayTimer) {
           clearTimeout(clickDelayTimer);
           clickDelayTimer = null;
-          // Double click -> cycle size mode
           currentSizeIdx = (currentSizeIdx + 1) % SIZE_MODES.length;
           try { localStorage.setItem(SIZE_KEY, SIZE_MODES[currentSizeIdx].id); } catch {}
           applyStateToAll('jkmpet-poke');
@@ -533,27 +643,38 @@ function buildInjectScript(version, sprites) {
         if (!existing) {
           existing = buildPetDom();
           card.appendChild(existing);
-          mountedMap.set(card, existing);
         }
-        // Wake up from sleepy mode if AI starts generating
-        if (card.querySelector('[data-testid="input-cancel-button"]') && EXPRESSIONS[currentExprIdx]?.id === 'sleepy') {
+
+        const blocked = hasBlockingOverlayAboveComposer(card, existing);
+        existing.classList.toggle('jkmpet-dodge', blocked);
+
+        const isGen = Boolean(card.querySelector('[data-testid="input-cancel-button"]'));
+        const prevGen = Boolean(wasGenerating.get(card));
+        if (isGen && EXPRESSIONS[currentExprIdx]?.id === 'sleepy') {
           currentExprIdx = 1; // starry
           try { localStorage.setItem(EXPR_KEY, 'starry'); } catch {}
           applyStateToAll('');
+        } else if (prevGen && !isGen && !blocked) {
+          // Gentle celebratory sparkle when a reply finishes
+          spawnParticles(existing, '✨');
         }
+        wasGenerating.set(card, isGen);
       });
     }
 
-    let rafPending = false;
-    const observer = new MutationObserver(() => {
-      if (rafPending) return;
-      rafPending = true;
-      setTimeout(() => {
-        rafPending = false;
+    let syncTimer = null;
+    function scheduleSync() {
+      if (syncTimer) return;
+      syncTimer = setTimeout(() => {
+        syncTimer = null;
         ensureMounted();
-      }, 150);
-    });
+      }, 120);
+    }
+
+    const observer = new MutationObserver(scheduleSync);
     observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('scroll', scheduleSync, { passive: true, capture: true });
     ensureMounted();
 
     globalThis.__jikimaoPet = {
@@ -561,6 +682,9 @@ function buildInjectScript(version, sprites) {
       ensureMounted,
       dispose() {
         try { observer.disconnect(); } catch {}
+        window.removeEventListener('resize', scheduleSync);
+        window.removeEventListener('scroll', scheduleSync, true);
+        if (syncTimer) clearTimeout(syncTimer);
         if (bubbleTimer) clearTimeout(bubbleTimer);
         document.querySelectorAll('[' + ROOT_ATTR + '="' + ROOT_VAL + '"]').forEach(el => el.remove());
         const st = document.getElementById(STYLE_ID);
@@ -655,6 +779,5 @@ async function shutdown() {
 process.on('SIGTERM', () => { void shutdown(); });
 process.on('SIGINT', () => { void shutdown(); });
 
-// Initial sync + gentle background watch loop
 void syncOnce();
 setInterval(() => { void syncOnce(); }, POLL_INTERVAL_MS);
