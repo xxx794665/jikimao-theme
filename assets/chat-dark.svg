@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="nebulaTL" cx="16%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#12101d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaBR" cx="84%" cy="82%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.25"/>
+      <stop offset="48%" stop-color="#f5c878" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#12101d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaTR" cx="84%" cy="16%" r="40%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#12101d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aurora1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#7dd3fc" stop-opacity="0.26"/>
+      <stop offset="58%" stop-color="#c084fc" stop-opacity="0.30"/>
+      <stop offset="82%" stop-color="#f472b6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f5c878" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurora2" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#a78bfa" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#67e8f9" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="meteorGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="#f5c878" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#a78bfa" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="meteorCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="22%" stop-color="#7dd3fc" stop-opacity="0.68"/>
+      <stop offset="65%" stop-color="#8b5cf6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <style>
+      .nebula-a { animation: nebulaPulse 10s ease-in-out infinite; }
+      .nebula-b { animation: nebulaPulse 13s ease-in-out infinite 3s; }
+      .aurora-wave-1 { animation: auroraFlow1 16s ease-in-out infinite; }
+      .aurora-wave-2 { animation: auroraFlow2 20s ease-in-out infinite; }
+      .ring-cw { transform-origin: 1435px 155px; animation: spinCW 70s linear infinite; }
+      .ring-ccw { transform-origin: 1435px 155px; animation: spinCCW 95s linear infinite; }
+      .ring-bl { transform-origin: 140px 865px; animation: spinCW 85s linear infinite; }
+
+      .tw1 { animation: twinkle 3.6s ease-in-out infinite; }
+      .tw2 { animation: twinkle 4.8s ease-in-out infinite 1.2s; }
+      .tw3 { animation: twinkle 5.4s ease-in-out infinite 2.5s; }
+      .tw4 { animation: twinkle 4.1s ease-in-out infinite 0.7s; }
+
+      .float-1 { animation: floatUp 15s linear infinite; }
+      .float-2 { animation: floatUp 19s linear infinite -6s; }
+      .float-3 { animation: floatUp 23s linear infinite -12s; }
+      .float-4 { animation: floatUp 17s linear infinite -9s; }
+      .float-5 { animation: floatUp 21s linear infinite -3s; }
+
+      .meteor-1 { animation: shoot1 7.5s cubic-bezier(0.22, 0.61, 0.36, 1) infinite 0.8s; opacity: 0; }
+      .meteor-2 { animation: shoot2 9.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite 4.1s; opacity: 0; }
+      .meteor-3 { animation: shoot3 11.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite 7.2s; opacity: 0; }
+
+      @keyframes nebulaPulse {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      @keyframes auroraFlow1 {
+        0%, 100% { transform: translate(0px, 0px) scaleY(1); opacity: 0.78; }
+        50% { transform: translate(-45px, 22px) scaleY(1.12); opacity: 1; }
+      }
+      @keyframes auroraFlow2 {
+        0%, 100% { transform: translate(0px, 0px) scaleY(1); opacity: 0.65; }
+        50% { transform: translate(55px, -20px) scaleY(1.15); opacity: 0.95; }
+      }
+      @keyframes spinCW {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinCCW {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.22; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes floatUp {
+        0% { transform: translate(0px, 90px); opacity: 0; }
+        12% { opacity: 0.85; }
+        85% { opacity: 0.75; }
+        100% { transform: translate(35px, -980px); opacity: 0; }
+      }
+      @keyframes shoot1 {
+        0% { transform: translate(1350px, 40px) rotate(-26deg); opacity: 0; }
+        4% { opacity: 1; }
+        20% { transform: translate(650px, 380px) rotate(-26deg); opacity: 0; }
+        100% { transform: translate(650px, 380px) rotate(-26deg); opacity: 0; }
+      }
+      @keyframes shoot2 {
+        0% { transform: translate(1620px, 220px) rotate(-24deg); opacity: 0; }
+        4% { opacity: 0.92; }
+        19% { transform: translate(920px, 535px) rotate(-24deg); opacity: 0; }
+        100% { transform: translate(920px, 535px) rotate(-24deg); opacity: 0; }
+      }
+      @keyframes shoot3 {
+        0% { transform: translate(620px, -20px) rotate(-28deg); opacity: 0; }
+        4% { opacity: 0.88; }
+        18% { transform: translate(40px, 290px) rotate(-28deg); opacity: 0; }
+        100% { transform: translate(40px, 290px) rotate(-28deg); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nebula-a, .nebula-b, .aurora-wave-1, .aurora-wave-2,
+        .ring-cw, .ring-ccw, .ring-bl, .tw1, .tw2, .tw3, .tw4,
+        .float-1, .float-2, .float-3, .float-4, .float-5,
+        .meteor-1, .meteor-2, .meteor-3 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#12101d"/>
+
+  <!-- Breathing cosmic nebulae -->
+  <g class="nebula-a">
+    <rect width="1600" height="1000" fill="url(#nebulaTL)"/>
+    <rect width="1600" height="1000" fill="url(#nebulaBR)"/>
+  </g>
+  <g class="nebula-b">
+    <rect width="1600" height="1000" fill="url(#nebulaTR)"/>
+  </g>
+
+  <!-- Flowing aurora curtains -->
+  <g class="aurora-wave-1" filter="url(#softGlow)">
+    <path d="M-120 190 Q 340 40 780 185 T 1720 110 L 1720 230 Q 1240 310 780 250 T -120 290 Z" fill="url(#aurora1)"/>
+  </g>
+  <g class="aurora-wave-2" filter="url(#softGlow)">
+    <path d="M-100 845 Q 420 960 920 795 T 1720 870 L 1720 945 Q 1160 885 880 870 T -100 935 Z" fill="url(#aurora2)"/>
+  </g>
+
+  <!-- Rotating astrological rings in upper-right and bottom-left corners -->
+  <g fill="none">
+    <g class="ring-cw">
+      <circle cx="1435" cy="155" r="126" stroke="#f5c878" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="6 9"/>
+      <circle cx="1435" cy="29" r="3" fill="#f5c878" fill-opacity="0.55"/>
+      <circle cx="1561" cy="155" r="2.2" fill="#7dd3fc" fill-opacity="0.55"/>
+    </g>
+    <g class="ring-ccw">
+      <circle cx="1435" cy="155" r="92" stroke="#a78bfa" stroke-opacity="0.24" stroke-width="1.1" stroke-dasharray="2 8"/>
+      <circle cx="1343" cy="155" r="2.5" fill="#c4b5fd" fill-opacity="0.5"/>
+    </g>
+    <g class="ring-bl">
+      <circle cx="140" cy="865" r="105" stroke="#a78bfa" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="5 10"/>
+      <circle cx="140" cy="760" r="2.5" fill="#f5c878" fill-opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- Shooting stars -->
+  <g class="meteor-1">
+    <rect x="0" y="-1.4" width="210" height="2.8" rx="1.4" fill="url(#meteorGold)"/>
+    <circle cx="2" cy="0" r="3.2" fill="#fffbeb"/>
+  </g>
+  <g class="meteor-2">
+    <rect x="0" y="-1.2" width="180" height="2.4" rx="1.2" fill="url(#meteorCyan)"/>
+    <circle cx="2" cy="0" r="2.8" fill="#ffffff"/>
+  </g>
+  <g class="meteor-3">
+    <rect x="0" y="-1.1" width="160" height="2.2" rx="1.1" fill="url(#meteorGold)"/>
+    <circle cx="2" cy="0" r="2.6" fill="#fef08a"/>
+  </g>
+
+  <!-- Corner Gemini constellations -->
+  <g stroke="#f5c878" stroke-opacity="0.24" stroke-width="1" fill="none">
+    <polyline points="95,125 155,180 232,152 276,216"/>
+    <line x1="155" y1="180" x2="132" y2="256"/>
+    <polyline points="1345,760 1420,810 1495,776 1530,852"/>
+  </g>
+
+  <!-- Twinkling 4-point Gemini stars -->
+  <g fill="#f5c878">
+    <path class="tw1" d="M155 168 C156 176 158 178 166 179 C158 180 156 182 155 190 C154 182 152 180 144 179 C152 178 154 176 155 168 Z"/>
+    <path class="tw2" d="M1435 142 C1436.3 151 1438.6 153.5 1448 155 C1438.6 156.5 1436.3 159 1435 168 C1433.7 159 1431.4 156.5 1422 155 C1431.4 153.5 1433.7 151 1435 142 Z"/>
+    <path class="tw3" d="M1495 766 C1496 772.5 1497.5 774.5 1504 775.5 C1497.5 776.5 1496 778.5 1495 785 C1494 778.5 1492.5 776.5 1486 775.5 C1492.5 774.5 1494 772.5 1495 766 Z"/>
+    <path class="tw4" d="M185 835 C185.8 841 187.5 843 194 844 C187.5 845 185.8 847 185 853 C184.2 847 182.5 845 176 844 C182.5 843 184.2 841 185 835 Z"/>
+  </g>
+
+  <!-- Gently rising luminous star particles -->
+  <g>
+    <g class="float-1">
+      <circle cx="115" cy="960" r="2.6" fill="#c4b5fd"/>
+      <circle cx="1475" cy="920" r="2.2" fill="#f5c878"/>
+    </g>
+    <g class="float-2">
+      <circle cx="235" cy="980" r="2.0" fill="#7dd3fc"/>
+      <circle cx="1365" cy="950" r="2.8" fill="#c4b5fd"/>
+    </g>
+    <g class="float-3">
+      <circle cx="75" cy="940" r="1.9" fill="#f5c878"/>
+      <circle cx="1520" cy="975" r="2.4" fill="#7dd3fc"/>
+    </g>
+    <g class="float-4">
+      <circle cx="290" cy="990" r="2.2" fill="#f472b6"/>
+      <circle cx="1280" cy="960" r="2.0" fill="#fef08a"/>
+    </g>
+    <g class="float-5">
+      <circle cx="170" cy="930" r="2.5" fill="#7dd3fc"/>
+      <circle cx="1430" cy="985" r="2.1" fill="#f472b6"/>
+    </g>
+  </g>
+
+  <!-- Static ambient stars with twinkle -->
+  <g fill="#e9d5ff">
+    <circle class="tw2" cx="95" cy="125" r="2.2"/>
+    <circle class="tw1" cx="232" cy="152" r="2"/>
+    <circle class="tw3" cx="276" cy="216" r="1.8"/>
+    <circle class="tw4" cx="132" cy="256" r="1.9"/>
+    <circle class="tw1" cx="1295" cy="105" r="2"/>
+    <circle class="tw3" cx="1525" cy="235" r="2.3"/>
+    <circle class="tw2" cx="1345" cy="760" r="2"/>
+    <circle class="tw4" cx="1420" cy="810" r="2.3"/>
+    <circle class="tw1" cx="1530" cy="852" r="1.9"/>
+    <circle class="tw2" cx="85" cy="755" r="1.8"/>
+  </g>
+</svg>

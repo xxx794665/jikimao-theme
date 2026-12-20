@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="edgeFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5c878" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#f5c878" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.16"/>
+      <stop offset="88%" stop-color="#7dd3fc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="colGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.055"/>
+      <stop offset="4%" stop-color="#12101d" stop-opacity="0"/>
+      <stop offset="96%" stop-color="#12101d" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.055"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1000" height="1000" fill="url(#colGlow)"/>
+  <line x1="2" y1="0" x2="2" y2="1000" stroke="url(#edgeFade)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <line x1="998" y1="0" x2="998" y2="1000" stroke="url(#edgeFade)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "id": "jikimao-light",
+  "label": "极其猫",
+  "mode": "light",
+  "seeds": {
+    "background": "#f6f3fa",
+    "foreground": "#2a2140",
+    "primary": "#6d4aff",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#9a5200",
+    "sidebar": "#ede7f7",
+    "sidebarStrong": "#e2d8f4",
+    "card": "#ffffff",
+    "cardStrong": "#fcfaff",
+    "homeGlow": "#7c5cff28",
+    "border": "#6d4aff22",
+    "borderStrong": "#6d4aff50",
+    "cardBorder": "#c5943028",
+    "cardBorderStrong": "#c5943054",
+    "link": "#2563eb",
+    "success": "#047857",
+    "warning": "#b45309",
+    "error": "#be123c"
+  },
+  "syntax": {
+    "comment": "#6d6387",
+    "punctuation": "#5d5278",
+    "property": "#1d4ed8",
+    "deleted": "#be123c",
+    "inserted": "#047857",
+    "tag": "#be185d",
+    "constant": "#b45309",
+    "number": "#c2410c",
+    "string": "#0f766e",
+    "attrName": "#6d28d9",
+    "builtin": "#0369a1",
+    "operator": "#4338ca",
+    "variable": "#9333ea",
+    "attrValue": "#0f766e",
+    "keyword": "#7c3aed",
+    "function": "#2563eb",
+    "className": "#a16207",
+    "regex": "#db2777"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
