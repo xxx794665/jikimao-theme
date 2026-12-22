@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const PET_VERSION = '1.3.0';
+const PET_VERSION = '1.3.1';
 const POLL_INTERVAL_MS = 3500;
 const SPRITES = JSON.parse(readFileSync(join(__dirname, 'sprites.json'), 'utf8'));
 
